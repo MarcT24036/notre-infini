@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#060914">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Notre Infini</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;500;600&display=swap"
+          rel="stylesheet">
+    <style>
+    html {
+        background-color: #060914;
+    }
+</style>
+
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/login.css">
+</head>
+
+<body class="login-page">
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <main class="login-main">
+
+        <section class="login-intro">
+
+            <span class="ornament">✧</span>
+
+            <p class="subtitle">UN UNIVERS À DEUX</p>
+
+            <h1>Notre Infini</h1>
+
+            <p class="login-quote">
+
+                Il existe un univers<br>
+                qui n'appartient qu'à nous deux.
+
+            </p>
+
+        </section>
+
+
+        <form id="login-form">
+
+            <div class="login-field">
+
+                <label for="email">
+                    Ton adresse courriel
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="username"
+                    placeholder="Courriel"
+                    required
+                >
+
+            </div>
+
+
+            <div class="login-field">
+
+                <label for="password">
+                    Ton mot de passe
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                    placeholder="Mot de passe"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit" id="login-button">
+
+                Entrer dans notre univers ✧
+
+            </button>
+
+
+            <p id="login-status"
+               role="status"
+               aria-live="polite"></p>
+
+        </form>
+
+        <span class="infinity-symbol">∞</span>
+
+    </main>
+
+
+    <footer>
+
+        Quatre années derrière nous.
+        L'infini devant nous.
+
+    </footer>
+
+   <script type="module" src="/src/login.js"></script>
+
+</body>
+
+</html>

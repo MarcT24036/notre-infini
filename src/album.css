@@ -1,0 +1,440 @@
+
+/* =========================
+   LES INSTANTS IMMORTELS
+========================= */
+
+.album-page {
+    background: radial-gradient(
+        ellipse at top,
+        #19213d,
+        #060914 75%
+    );
+}
+
+.album-main {
+    justify-content: flex-start;
+    padding: 50px 20px;
+}
+
+.album-intro {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: appear 2s ease both;
+}
+
+.album-intro h1 {
+    font-size: clamp(40px, 6vw, 85px);
+    letter-spacing: 2px;
+}
+
+.album-quote {
+    color: var(--muted);
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   CADRE EN BOIS
+========================= */
+
+.board-frame {
+    width: min(100%, 1150px);
+    padding: 18px;
+
+    background: repeating-linear-gradient(
+        92deg,
+        #352217 0px,
+        #493020 4px,
+        #3c281b 8px,
+        #503524 13px
+    );
+
+    border: 2px solid #62452d;
+    border-radius: 5px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.6),
+        inset 0 0 10px rgba(0, 0, 0, 0.7);
+
+    animation: appear 2.5s ease both;
+}
+
+
+/* =========================
+   TEXTURE DU LIÈGE
+========================= */
+
+#corkboard {
+    position: relative;
+    min-height: 550px;
+    overflow: hidden;
+
+    background-color: #b48a60;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.65'/%3E%3C/svg%3E");
+
+    box-shadow:
+        inset 0 0 65px rgba(45, 24, 10, 0.65);
+}
+
+
+/* =========================
+   GUIRLANDE LUMINEUSE
+========================= */
+
+.fairy-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.fairy-lights svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.light-bulb {
+    fill: #ffe4a0;
+    filter: drop-shadow(0 0 7px #ffd27a);
+    animation: warm-light 4s ease-in-out infinite;
+}
+
+@keyframes warm-light {
+    0%, 100% {
+        opacity: 0.75;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   DISPOSITION DES POLAROIDS
+========================= */
+
+#polaroids {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));   
+    justify-items: center;
+    align-items: center;
+
+    gap: 65px 40px;
+    padding: 90px 50px 65px;
+}
+
+.polaroid {
+    position: relative;
+
+    width: min(100%, 220px);
+    aspect-ratio: 4 / 5;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    background: #f3ead6;
+    color: #514238;
+
+    border: 1px solid #dfd2ba;
+    border-radius: 2px;
+
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    line-height: 1.25;
+
+    transform: rotate(var(--rotation));
+
+    box-shadow:
+        4px 7px 10px rgba(40, 20, 5, 0.4);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+    transform: translateY(-10px)
+               rotate(0deg)
+               scale(1.05);
+
+    box-shadow:
+        8px 18px 25px rgba(40, 20, 5, 0.45);
+
+    z-index: 10;
+}
+
+.polaroid:focus-visible {
+    outline: 2px solid #62452d;
+    outline-offset: 4px;
+}
+
+.polaroid-message-text {
+    overflow-wrap: anywhere;
+}
+
+.handwritten-heart {
+    display: block;
+    font-family: 'Caveat', cursive;
+    color: #946447;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   PUNAISES DORÉES
+========================= */
+
+.pin {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+
+    width: 15px;
+    height: 15px;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff3c4,
+        #c49b50 45%,
+        #76501e 90%
+    );
+
+    box-shadow:
+        2px 4px 4px rgba(0, 0, 0, 0.5);
+}
+
+.album-instruction {
+    color: var(--gold);
+    font-size: 21px;
+    font-style: italic;
+    text-align: center;
+    margin-top: 35px;
+}
+
+
+/* =========================
+   POLAROID AGRANDI
+========================= */
+
+#polaroid-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(90%, 420px);
+    max-height: 95dvh;
+    overflow-y: auto;
+
+    padding: 45px 15px 20px;
+
+    background: transparent;
+    border: none;
+    color: var(--ivory);
+}
+
+#polaroid-modal[open] {
+    animation: polaroid-appear 0.5s ease both;
+}
+
+#polaroid-modal::backdrop {
+    background: rgba(3, 5, 12, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+@keyframes polaroid-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7) rotate(-8deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+#close-polaroid {
+    position: absolute;
+    top: 0;
+    right: 15px;
+
+    background: none;
+    border: none;
+
+    color: var(--gold);
+    font-size: 35px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   ROTATION 3D
+========================= */
+
+#large-polaroid {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    perspective: 1500px;
+}
+
+.polaroid-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.9s ease;
+}
+
+#large-polaroid.flipped .polaroid-inner {
+    transform: rotateY(180deg);
+}
+
+.polaroid-face {
+    position: absolute;
+    inset: 0;
+
+    background: #f3ead6;
+    color: #514238;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+    font-family: 'Caveat', cursive;
+}
+
+.polaroid-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+    text-align: center;
+    font-size: 30px;
+    overflow-y: auto;
+}
+
+.polaroid-photo {
+    transform: rotateY(180deg);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 15px 15px 20px;
+}
+
+.photo-container {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        145deg,
+        #c9ad90,
+        #6c5144
+    );
+}
+
+#large-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#photo-placeholder {
+    color: #f3ead6;
+    font-size: 65px;
+}
+
+#large-caption {
+    text-align: center;
+    font-size: 27px;
+    margin-top: 12px;
+}
+
+#large-date {
+    text-align: center;
+    font-size: 18px;
+    color: #94765d;
+}
+
+#flip-polaroid {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 30px;
+
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+
+    background: transparent;
+    color: var(--gold);
+
+    font-family: inherit;
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background 0.3s;
+}
+
+#flip-polaroid:hover {
+    background: rgba(212, 183, 126, 0.15);
+}
+
+
+/* =========================
+   VERSION MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    #polaroids {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 20px;
+        padding: 80px 20px 40px;
+    }
+
+    .polaroid {
+        font-size: 21px;
+        padding: 15px;
+    }
+
+    .board-frame {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    #polaroids {
+        grid-template-columns: 1fr;
+    }
+}

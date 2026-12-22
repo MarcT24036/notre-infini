@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="fr" class="auth-pendinge">
+<head>
+  <style>
+    html {
+        background-color: #060914;
+        color: #f2e9dc;
+    }
+
+    html.auth-pending body {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    body {
+        background-color: #060914;
+        color: #f2e9dc;
+    }
+
+    a {
+        color: #d4b77e;
+        text-decoration: none;
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060914">
+    <title>Notre Infini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body data-page="universe">
+
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <header>
+        <a class="logo" href="./index.html">Notre Infini</a>
+
+        <nav>
+            <a href="./index.html" class="active">Notre univers</a>
+            <a href="./album.html">Nos souvenirs</a>
+            <a href="./poetry.html">Les mots</a>
+            <a href="./create.html">Notre avenir</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="ornament">✧</span>
+
+            <p class="subtitle">QUATRE ANNÉES D'AMOUR</p>
+
+            <h1>Notre Infini</h1>
+
+            <p class="quote">
+                Parmi les milliards d'étoiles de cet univers,<br>
+                c'est toi que j'ai trouvée.
+            </p>
+
+            <span class="ornament small">✦</span>
+        </section>
+       
+<section id="constellation"
+         aria-label="Constellation de nos souvenirs">
+
+    <svg id="universe"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-label="Carte de notre univers">
+
+        <defs>
+            <filter id="star-glow"
+                    x="-100%" y="-100%"
+                    width="300%" height="300%">
+
+                <feGaussianBlur stdDeviation="3"
+                                result="blur"/>
+
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+
+            </filter>
+        </defs>
+
+        <g id="universe-world">
+            <g id="constellation-lines"></g>
+            <g id="memory-stars"></g>
+        </g>
+
+    </svg>
+
+    <div class="universe-controls">
+
+        <button id="zoom-in" aria-label="Agrandir">
+            +
+        </button>
+
+        <button id="zoom-out" aria-label="Réduire">
+            −
+        </button>
+
+        <button id="reset-view" aria-label="Recentrer">
+            ⌖
+        </button>
+
+    </div>
+
+    <div class="universe-counter">
+        <span id="discovered-count">0</span>
+        /
+        <span id="total-stars">0</span>
+        étoiles découvertes
+    </div>
+
+</section>
+
+        <p class="instruction">
+            Chaque étoile renferme une partie de nous.
+        </p>
+        <div class="intro-replay">
+
+    <span aria-hidden="true">✧</span>
+
+    <button id="replay-intro" type="button">
+        Revivre le commencement
+    </button>
+
+</div>
+    </main>
+    <dialog id="memory-modal">
+
+    <button id="close-memory" aria-label="Fermer">×</button>
+
+    <div class="memory-content">
+
+        <span class="memory-ornament">✧</span>
+
+        <p id="memory-date"></p>
+
+        <h2 id="memory-title"></h2>
+
+        <img id="memory-image" alt="" hidden>
+
+        <p id="memory-text"></p>
+
+        <span class="memory-ornament">✦</span>
+
+    </div>
+
+</dialog>
+    <footer>
+        Quatre années derrière nous. L'infini devant nous.
+    </footer>
+
+    <script type="module" src="/src/protected-page.js"></script>
+
+</body>
+</html>

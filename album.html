@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fr" class="auth-pending">
+
+<head>
+    <style>
+    html {
+        background-color: #060914;
+    }
+
+    html.auth-pending body {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#060914">
+
+    <title>Les instants immortels | Notre Infini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Caveat:wght@400;600&display=swap"
+          rel="stylesheet">
+</head>
+
+<body class="album-page" data-page="album">
+
+    <header>
+
+        <a href="./index.html" class="logo">Notre Infini</a>
+
+        <nav>
+            <a href="./index.html">Notre univers</a>
+            <a href="./album.html" class="active">Les instants immortels</a>
+            <a href="./poetry.html">Les mots</a>
+            <a href="./create.html">Écrire la suite</a>
+        </nav>
+
+    </header>
+
+    <main class="album-main">
+
+        <section class="album-intro">
+
+            <span class="ornament">✧</span>
+
+            <p class="subtitle">NOTRE HISTOIRE EN IMAGES</p>
+
+            <h1>Les instants immortels</h1>
+
+            <p class="album-quote">
+                Le temps passe, mais certains instants
+                refusent de devenir des souvenirs.
+            </p>
+
+        </section>
+
+        <section class="board-frame">
+
+            <div id="corkboard">
+
+                <div class="fairy-lights"
+                     aria-hidden="true"></div>
+
+                <div id="polaroids"></div>
+
+            </div>
+
+        </section>
+
+        <p class="album-instruction">
+            Derrière chaque photographie se cache
+            un fragment de notre histoire.
+        </p>
+
+    </main>
+
+    <dialog id="polaroid-modal">
+
+        <button id="close-polaroid"
+                aria-label="Fermer">×</button>
+
+        <div id="large-polaroid">
+
+            <div class="polaroid-inner">
+
+                <div class="polaroid-face polaroid-message">
+
+                    <span class="handwritten-heart">♡</span>
+
+                    <p id="large-message"></p>
+
+                </div>
+
+                <div class="polaroid-face polaroid-photo">
+
+                    <div class="photo-container">
+
+                        <img id="large-photo" alt="" hidden>
+
+                        <span id="photo-placeholder">♡</span>
+
+                    </div>
+
+                    <p id="large-caption"></p>
+
+                    <p id="large-date"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="flip-polaroid">
+            Voir le souvenir
+        </button>
+
+    </dialog>
+
+    <footer>
+        Quatre années derrière nous. L'infini devant nous.
+    </footer>
+
+    <script type="module" src="/src/protected-page.js"></script>
+
+</body>
+
+</html>

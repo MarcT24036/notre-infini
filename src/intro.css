@@ -1,0 +1,117 @@
+/* =========================
+   INTRODUCTION CINÉMATOGRAPHIQUE
+========================= */
+
+#cinematic-intro {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #03050b;
+
+    overflow: hidden;
+
+    opacity: 1;
+
+    transition: opacity 2.5s ease;
+
+}
+
+#intro-starfield {
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+}
+
+.intro-content {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: min(85%, 850px);
+
+    text-align: center;
+
+}
+
+#intro-text {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(26px, 4vw, 46px);
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    letter-spacing: 0.5px;
+
+    color: #f2e9dc;
+
+    white-space: pre-line;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
+}
+
+#intro-text.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+#intro-text.final-scene {
+
+    color: var(--gold);
+
+    text-shadow: 0 0 35px rgba(212, 183, 126, 0.3);
+
+}
+
+#cinematic-intro.ending {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+body.intro-playing {
+
+    overflow: hidden;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #intro-text,
+    #cinematic-intro {
+
+        transition: none;
+
+        transform: none;
+
+    }
+
+}

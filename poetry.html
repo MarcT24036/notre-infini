@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="fr" class="auth-pending">
+
+<head>
+    <style>
+    html {
+        background-color: #060914;
+    }
+
+    html.auth-pending body {
+        visibility: hidden;
+        opacity: 0;
+    }
+</style>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#060914">
+
+    <title>Les mots qui me ramènent à toi | Notre Infini</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body class="poetry-page" data-page="poetry">
+
+    <header>
+
+        <a href="./index.html" class="logo">Notre Infini</a>
+
+        <nav>
+            <a href="./index.html">Notre univers</a>
+            <a href="./album.html">Les instants immortels</a>
+            <a href="./poetry.html" class="active">Les mots</a>
+            <a href="./create.html">Écrire la suite</a>
+        </nav>
+
+    </header>
+
+    <main class="poetry-main">
+
+        <section class="poetry-intro">
+
+            <span class="ornament">✧</span>
+
+            <p class="subtitle">ENTRE LES LIGNES</p>
+
+            <h1>Les mots qui me ramènent à toi</h1>
+
+            <p class="poetry-quote">
+                Certains ont écrit sur l'amour.
+                Moi, en les lisant, je pense à toi.
+            </p>
+
+        </section>
+
+        <section class="book-container"
+                 aria-label="Notre manuscrit">
+
+            <div id="book">
+
+                <article class="book-page left-page">
+
+                    <span class="page-ornament">✧</span>
+
+                    <h2 id="poem-title"></h2>
+
+                    <p id="poem-author"></p>
+
+                    <div class="page-separator">❦</div>
+
+                    <p id="poem-text"></p>
+
+                    <span id="left-page-number"
+                          class="page-number"></span>
+
+                </article>
+
+                
+                <article class="book-page right-page">
+
+                    <span class="page-ornament">✧</span>
+
+                    <h2 id="right-poem-title"></h2>
+
+                    <p id="right-poem-author"></p>
+
+                    <div class="page-separator">❦</div>
+
+                    <p id="right-poem-text"></p>
+
+                    <span id="right-page-number"
+                        class="page-number"></span>
+
+                </article>
+
+                          class="page-number"></span>
+
+                </article>
+
+                <div id="turning-page"
+                     aria-hidden="true"></div>
+
+            </div>
+
+        </section>
+
+        <div class="book-navigation">
+
+            <button id="previous-page"
+                    aria-label="Œuvre précédente">
+                ←
+            </button>
+
+            <span id="book-counter"></span>
+
+            <button id="next-page"
+                    aria-label="Œuvre suivante">
+                →
+            </button>
+
+        </div>
+
+        <p class="poetry-instruction">
+            Chaque page contient un peu de ce que
+            les mots ne suffisent pas à exprimer.
+        </p>
+
+    </main>
+
+    <footer>
+        Quatre années derrière nous. L'infini devant nous.
+    </footer>
+
+    <script type="module" src="/src/protected-page.js"></script>
+
+</body>
+
+</html>
