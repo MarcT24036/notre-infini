@@ -14,7 +14,11 @@
 
 body {
     min-height: 100dvh;
-    background: var(--background);
+    background: radial-gradient(
+    ellipse at top,
+    #19213d,
+    #060914 80%
+);
     color: var(--ivory);
     font-family: 'Cormorant Garamond', Georgia, serif;
     display: flex;
