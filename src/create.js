@@ -342,6 +342,86 @@ if (type === 'poetry') {
     initializePhotoPreview();
 
 }
+/* =========================
+   COMPRESSION DES PHOTOGRAPHIES
+========================= */
+
+async function compressImage(file, quality = 0.75) {
+
+    // Éviter de recompresser une image WebP
+    if (file.type === 'image/webp') {
+        return file;
+    }
+
+    const bitmap = await createImageBitmap(file);
+
+    try {
+
+        const canvas = document.createElement('canvas');
+
+        // Conservation de la résolution originale
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+
+        const ctx = canvas.getContext('2d');
+
+        if (!ctx) {
+            throw new Error('Canvas indisponible.');
+        }
+
+        ctx.drawImage(bitmap, 0, 0);
+
+        const blob = await new Promise((resolve, reject) => {
+
+            canvas.toBlob(
+                result => {
+                    if (result && result.type === 'image/webp') {
+                        resolve(result);
+                    } else {
+                        reject(new Error('Compression WebP impossible.'));
+                    }
+                },
+                'image/webp',
+                quality
+            );
+
+        });
+
+        // Conserver l'original si la compression
+        // ne permet pas de réduire le poids
+        if (blob.size >= file.size) {
+            return file;
+        }
+
+        const filename =
+            file.name.replace(/\.[^.]+$/, '') + '.webp';
+
+        console.log(
+            `Original : ${(file.size / 1024).toFixed(2)} Ko`
+        );
+
+        console.log(
+            `Compressé : ${(blob.size / 1024).toFixed(2)} Ko`
+        );
+
+        console.log(
+            `Réduction : ${(
+                (1 - blob.size / file.size) * 100
+            ).toFixed(2)} %`
+        );
+
+        return new File([blob], filename, {
+            type: 'image/webp',
+            lastModified: Date.now()
+        });
+
+    } finally {
+
+        bitmap.close();
+
+    }
+
+}
 
 
 /* =========================
@@ -570,9 +650,21 @@ form.addEventListener('submit', async event => {
 
     try {
 
-        await createMemory(memory);
+    if (memory.image) {
 
-        renderForm(memory.type);
+        status.textContent =
+            'Nous optimisons ta photographie...';
+
+        memory.image = await compressImage(memory.image);
+
+    }
+
+    status.textContent =
+        'Nous préservons ton souvenir...';
+
+    await createMemory(memory);
+
+    renderForm(memory.type);
 
         status.className = 'success';
 
