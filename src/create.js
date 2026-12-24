@@ -348,20 +348,53 @@ if (type === 'poetry') {
 
 async function compressImage(file, quality = 0.75) {
 
-    // Éviter de recompresser une image WebP
     if (file.type === 'image/webp') {
         return file;
     }
 
-    const bitmap = await createImageBitmap(file);
+    let bitmap = null;
+    let objectUrl = null;
+    let canvas = null;
 
     try {
 
-        const canvas = document.createElement('canvas');
+        let source;
+
+        // Méthode rapide utilisée sur les navigateurs compatibles
+        if (typeof createImageBitmap === 'function') {
+            try {
+                bitmap = await createImageBitmap(file);
+                source = bitmap;
+            } catch (error) {
+                console.warn('Décodage bitmap indisponible.', error);
+            }
+        }
+
+        // Méthode alternative compatible avec Safari
+        if (!source) {
+
+            objectUrl = URL.createObjectURL(file);
+
+            source = await new Promise((resolve, reject) => {
+
+                const img = new Image();
+
+                img.onload = () => resolve(img);
+
+                img.onerror = () => reject(
+                    new Error('Décodage de la photographie impossible.')
+                );
+
+                img.src = objectUrl;
+
+            });
+        }
+
+        canvas = document.createElement('canvas');
 
         // Conservation de la résolution originale
-        canvas.width = bitmap.width;
-        canvas.height = bitmap.height;
+        canvas.width = source.naturalWidth || source.width;
+        canvas.height = source.naturalHeight || source.height;
 
         const ctx = canvas.getContext('2d');
 
@@ -369,7 +402,7 @@ async function compressImage(file, quality = 0.75) {
             throw new Error('Canvas indisponible.');
         }
 
-        ctx.drawImage(bitmap, 0, 0);
+        ctx.drawImage(source, 0, 0);
 
         const blob = await new Promise((resolve, reject) => {
 
@@ -387,8 +420,7 @@ async function compressImage(file, quality = 0.75) {
 
         });
 
-        // Conserver l'original si la compression
-        // ne permet pas de réduire le poids
+        // Conserver l'original si la compression est inutile
         if (blob.size >= file.size) {
             return file;
         }
@@ -415,14 +447,33 @@ async function compressImage(file, quality = 0.75) {
             lastModified: Date.now()
         });
 
+    } catch (error) {
+
+        // Ne pas empêcher l'enregistrement du souvenir
+        console.warn(
+            'Compression impossible. Utilisation de l’original.',
+            error
+        );
+
+        return file;
+
     } finally {
 
-        bitmap.close();
+        if (bitmap && typeof bitmap.close === 'function') {
+            bitmap.close();
+        }
+
+        if (objectUrl) {
+            URL.revokeObjectURL(objectUrl);
+        }
+
+        if (canvas) {
+            canvas.width = 0;
+            canvas.height = 0;
+        }
 
     }
-
 }
-
 
 /* =========================
    APERÇU DES PHOTOGRAPHIES
@@ -678,7 +729,7 @@ form.addEventListener('submit', async event => {
         status.className = 'error';
 
         status.textContent =
-            "Impossible d'enregistrer ton souvenir. Réessaie.";
+    `Erreur : ${error.message || String(error)}`;
 
     } finally {
 
